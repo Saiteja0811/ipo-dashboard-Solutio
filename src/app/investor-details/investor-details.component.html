@@ -1,0 +1,56 @@
+<div class="investor-details-container animate-fade-in">
+  <header class="details-header">
+    <button class="back-btn" (click)="goBack()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      GO BACK
+    </button>
+    <h2>Investor Details</h2>
+  </header>
+
+  <section class="details-card glass">
+    <div class="table-wrapper">
+      <table class="details-table">
+        <thead>
+          <tr>
+            <th>Investor Name</th>
+            <th>Depository Name</th>
+            <th>DP ID</th>
+            <th>Client ID</th>
+            <th>PAN</th>
+            <th>Email Id</th>
+            <th>Mobile No</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let record of investorRecords">
+            <td data-label="Investor Name">{{ record.name }}</td>
+            <td data-label="Depository Name">{{ record.depository }}</td>
+            <td data-label="DP ID">{{ record.dpId }}</td>
+            <td data-label="Client ID">{{ record.clientId }}</td>
+            <td data-label="PAN">{{ record.pan }}</td>
+            <td data-label="Email Id">{{ record.email }}</td>
+            <td data-label="Mobile No">{{ record.mobile }}</td>
+            <td data-label="Action">
+              <button class="table-action-btn" (click)="addAsbaRegistration()">Add ASBA Registration</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-footer">
+      <button class="page-btn" disabled>
+        <span>&lsaquo;</span>
+      </button>
+      <span class="page-info">Page 1/1</span>
+      <button class="page-btn" disabled>
+        <span>&rsaquo;</span>
+      </button>
+    </div>
+  </section>
+</div>

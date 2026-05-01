@@ -1,0 +1,183 @@
+<div class="apply-ipo-container animate-fade-in">
+  
+  <header class="page-header">
+    <div class="header-content">
+      <div>
+        <h1>IPO's, FPO, Debt NCD, Rights Issue, REIT & INVIT</h1>
+      </div>
+      <a href="/ipo-dashboard/" class="home-btn" aria-label="Go home">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn" [class.active]="activeTab === 'ONGOING'" (click)="switchTab('ONGOING')">
+      ONGOING ISSUES
+    </button>
+    <button class="tab-btn" [class.active]="activeTab === 'STATUS'" (click)="switchTab('STATUS')">
+      APPLICATION STATUS
+    </button>
+    <button class="tab-btn" [class.active]="activeTab === 'SERVICES'" (click)="switchTab('SERVICES')">
+      SERVICES
+    </button>
+  </div>
+
+  <div class="asba-modal-backdrop" *ngIf="showAsbaModal" (click)="closeAsbaModal()"></div>
+  <div class="asba-modal" *ngIf="showAsbaModal" role="dialog" aria-modal="true" aria-labelledby="asba-modal-title">
+    <div class="modal-header">
+      <h2 id="asba-modal-title">ASBA Registration</h2>
+      <button class="close-btn" type="button" aria-label="Close" (click)="closeAsbaModal()">×</button>
+    </div>
+    <p class="modal-copy">Apply through ASBA to access IPO, FPO, Debt NCD, Rights Issue, REIT and INVIT allotments with ease.</p>
+    <div class="modal-actions">
+      <button class="primary-btn" type="button" (click)="applyAsba()">Continue to ASBA registration</button>
+      <button class="secondary-btn" type="button" (click)="closeAsbaModal()">Maybe later</button>
+    </div>
+  </div>
+
+  <div class="tab-content">
+    
+    <!-- ONGOING ISSUES TAB -->
+    <div *ngIf="activeTab === 'ONGOING'" class="animate-fade-in">
+      <p class="subtitle mb-24">Register on ASBA</p>
+      <p class="info-message">You can now apply for IPO, FPO, Debt NCD, Rights Issue, Reit and Invit online. To get started, <a href="#" (click)="$event.preventDefault(); registerAsba()" class="link-action">Register on ASBA</a>.</p>
+      <section class="filter-section">
+        <label for="issueType">Select Your Issue Type</label>
+        <div class="select-wrapper">
+          <select id="issueType" [(ngModel)]="selectedIssueType">
+            <option *ngFor="let type of issueTypes" [value]="type">{{ type }}</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="ipo-list">
+  <div class="ipo-card" *ngFor="let ipo of ipoList">
+
+    <!-- Top Section -->
+    <div class="ipo-header">
+      <h3>{{ ipo.name }}</h3>
+      <button class="apply-btn" (click)="applyIpo(ipo)">Apply</button>
+    </div>
+
+    <!-- Price Section -->
+    <div class="ipo-body">
+      <div class="ipo-item">
+        <span>Min Price</span>
+        <strong>₹ {{ ipo.minPrice }}</strong>
+      </div>
+
+      <div class="ipo-item">
+        <span>Max Price</span>
+        <strong>₹ {{ ipo.maxPrice }}</strong>
+      </div>
+
+      <div class="ipo-item">
+        <span>Start</span>
+        <strong>{{ ipo.startDate }}</strong>
+      </div>
+
+      <div class="ipo-item">
+        <span>End</span>
+        <strong>{{ ipo.endDate }}</strong>
+      </div>
+    </div>
+
+    <!-- Bottom Action -->
+    <div class="ipo-footer">
+      <button class="details-btn" (click)="viewDetails(ipo)">
+        View Details
+      </button>
+    </div>
+
+  </div>
+</section>
+
+      <footer class="pagination-footer">
+        <button class="icon-btn" [disabled]="currentPage === 1">&lsaquo;</button>
+        <span class="page-info">Page {{ currentPage }}/{{ totalPages }}</span>
+        <button class="icon-btn" [disabled]="currentPage === totalPages">&rsaquo;</button>
+      </footer>
+    </div>
+
+    <!-- APPLICATION STATUS TAB -->
+    <div *ngIf="activeTab === 'STATUS'" class="animate-fade-in">
+      <p class="subtitle mb-24">Select an issue type to view application status.</p>
+      <section class="filter-section mt-16">
+        <label for="issueTypeStatus">Select Your Issue Type</label>
+        <div class="select-wrapper">
+          <select id="issueTypeStatus" [(ngModel)]="selectedIssueType">
+            <option *ngFor="let type of issueTypes" [value]="type">{{ type }}</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="ipo-list" *ngIf="filteredStatusList.length > 0; else emptyStatus">
+        <div class="ipo-card glass" *ngFor="let app of filteredStatusList">
+          <div class="card-headers status-headers">
+            <div class="h-col name-col">Name</div>
+            <div class="h-col">Bid Price</div>
+            <div class="h-col">End Date</div>
+            <div class="h-col">Status</div>
+            <div class="h-col empty-col"></div>
+          </div>
+          
+          <div class="card-data status-data">
+            <div class="d-col name-col">
+              <strong>{{ app.name }}</strong>
+            </div>
+            <div class="d-col value-col">
+              <span class="mobile-label">Bid Price:</span>
+              <span>{{ app.bidPrice }}</span>
+            </div>
+            <div class="d-col value-col">
+              <span class="mobile-label">End Date:</span>
+              <span>{{ app.endDate }}</span>
+            </div>
+            <div class="d-col value-col">
+              <span class="mobile-label">Status:</span>
+              <span class="status-badge">{{ app.status }}</span>
+            </div>
+          </div>
+          
+          <div class="card-actions">
+            <button class="view-details-btn status-enquiry-btn" [routerLink]="['/status-details', 'pngs']">Status Enquiry</button>
+          </div>
+        </div>
+      </section>
+
+      <ng-template #emptyStatus>
+        <div class="status-empty glass">
+          <p>Currently, you have not applied for any {{ selectedIssueType }}</p>
+        </div>
+      </ng-template>
+    </div>
+
+    <div *ngIf="activeTab === 'SERVICES'" class="animate-fade-in">
+      <p class="subtitle mb-24">These services help you manage investor onboarding, ASBA registration, and your application history.</p>
+
+      <section class="service-grid">
+        <article class="service-card glass" *ngFor="let service of servicesList">
+          <div class="service-card-header">
+            <div class="icon-box">{{ service.icon }}</div>
+            <div>
+              <h3>{{ service.title }}</h3>
+              <p>{{ service.summary }}</p>
+            </div>
+          </div>
+
+          <ul class="service-features">
+            <li *ngFor="let feature of service.features">{{ feature }}</li>
+          </ul>
+
+          <div class="service-actions">
+            <button class="service-action-btn" (click)="openService(service)">{{ service.buttonText }}</button>
+          </div>
+        </article>
+      </section>
+    </div>
+  </div>
+</div>

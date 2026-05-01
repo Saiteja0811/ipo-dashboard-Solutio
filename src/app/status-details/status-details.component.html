@@ -1,0 +1,71 @@
+<div class="status-details-container animate-fade-in">
+  
+  <header class="details-header">
+    <button class="back-btn" (click)="goBack()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      GO BACK
+    </button>
+    <h2>Application Details</h2>
+  </header>
+
+  <main class="details-content">
+    <div class="ipo-title-card glass">
+      <h3>{{ ipoName }}</h3>
+      <div class="status-badge" [ngClass]="{'status-non-allote': details.status === 'Non Allottee'}">
+        {{ details.status }}
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <!-- Application Summary -->
+      <section class="info-section glass">
+        <h4>Application Summary</h4>
+        <div class="data-row">
+          <span class="label">Application No.</span>
+          <span class="value highlight">{{ details.applicationNo }}</span>
+        </div>
+        <div class="data-row">
+          <span class="label">Applied Date</span>
+          <span class="value">{{ details.appliedDate }}</span>
+        </div>
+      </section>
+
+      <!-- Bid Details -->
+      <section class="info-section glass">
+        <h4>Bid Details</h4>
+        <div class="data-row">
+          <span class="label">Bid Quantity</span>
+          <span class="value">{{ details.bidQuantity }}</span>
+        </div>
+        <div class="data-row">
+          <span class="label">Bid Price</span>
+          <span class="value">₹ {{ details.bidPrice }}</span>
+        </div>
+        <div class="data-row">
+          <span class="label">Total Amount</span>
+          <span class="value amount">₹ {{ details.totalAmount }}</span>
+        </div>
+        <div class="data-row">
+          <span class="label">Investor Category</span>
+          <span class="value">{{ details.investorCategory }}</span>
+        </div>
+      </section>
+
+      <!-- Payment Details -->
+      <section class="info-section glass">
+        <h4>Payment Details</h4>
+        <div class="data-row">
+          <span class="label">Debit Account</span>
+          <span class="value">{{ details.debitAccount }}</span>
+        </div>
+        <div class="data-row">
+          <span class="label">UPI Reference</span>
+          <span class="value">{{ details.upiRef }}</span>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>

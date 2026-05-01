@@ -1,0 +1,51 @@
+<div class="history-page">
+
+  <!-- Back -->
+  <button class="back-btn" (click)="goBack()">
+    ← Back
+  </button>
+
+  <!-- Card -->
+  <div class="history-card">
+
+    <h2>Application History</h2>
+
+    <!-- Date Filter -->
+    <div class="history-box">
+      <label>Filter by Date</label>
+
+      <div class="date-row">
+        <div class="date-field">
+          <span>From</span>
+          <input type="date" [(ngModel)]="fromDate" />
+        </div>
+
+        <div class="date-field">
+          <span>To</span>
+          <input type="date" [(ngModel)]="toDate" />
+        </div>
+      </div>
+
+      <button class="primary-btn full-width" (click)="showHistory()">
+        Show Results
+      </button>
+    </div>
+
+    <!-- Issue Type -->
+    <div class="issue-box">
+      <h3>Issue Type</h3>
+
+      <select [(ngModel)]="issueType">
+        <option *ngFor="let type of issueTypes" [value]="type">
+          {{ type }}
+        </option>
+      </select>
+
+      <p class="empty-message">
+        No IPO applications found
+      </p>
+    </div>
+
+  </div>
+
+</div>

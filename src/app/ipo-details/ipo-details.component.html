@@ -1,0 +1,87 @@
+<div class="ipo-details-container animate-fade-in">
+  <button class="back-btn" (click)="goBack()">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="19" y1="12" x2="5" y2="12"></line>
+      <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    GO BACK
+  </button>
+
+  <section class="details-card glass">
+    <h2>Equity IPO Scheme Details</h2>
+
+    <div class="scheme-grid">
+      <div>
+        <p class="label">Name</p>
+        <p class="value">{{ ipoName }}</p>
+      </div>
+      <div>
+        <p class="label">Symbol</p>
+        <p class="value">{{ ipoSymbol }}</p>
+      </div>
+      <div>
+        <p class="label">Type</p>
+        <p class="value">{{ ipoType }}</p>
+      </div>
+    </div>
+
+    <h3>IPOs Details</h3>
+    <div class="details-grid">
+      <div>
+        <span>Lot Size</span>
+        <strong>{{ lotSize }}</strong>
+      </div>
+      <div>
+        <span>Bid Lot</span>
+        <strong>{{ bidLot }}</strong>
+      </div>
+      <div>
+        <span>Start Date</span>
+        <strong>{{ startDate }}</strong>
+      </div>
+      <div>
+        <span>End Date</span>
+        <strong>{{ endDate }}</strong>
+      </div>
+      <div>
+        <span>Face Value</span>
+        <strong>₹ {{ faceValue }}</strong>
+      </div>
+      <div>
+        <span>Minimum Price</span>
+        <strong>₹ {{ minPrice }}</strong>
+      </div>
+      <div>
+        <span>Maximum Price</span>
+        <strong>₹ {{ maxPrice }}</strong>
+      </div>
+      <div>
+        <span>Cut off Price</span>
+        <strong>₹ {{ cutOffPrice }}</strong>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Investor Name</th>
+            <th>Discount</th>
+            <th>Discount Type</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let investor of investorData">
+            <td>{{ investor.investorName }}</td>
+            <td>{{ investor.discount }}</td>
+            <td>{{ investor.discountType }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="apply-footer">
+      <button class="apply-btn" (click)="applyNow()">Apply Now</button>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,113 @@
+/* PAGE */
+.history-page {
+  padding: 16px;
+  max-width: 600px;
+  margin: auto;
+}
+
+/* BACK BUTTON */
+.back-btn {
+  border: none;
+  background: none;
+  font-weight: 600;
+  margin-bottom: 16px;
+  cursor: pointer;
+  color: #6366f1;
+}
+
+/* CARD */
+.history-card {
+   background: #ffffff;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+.history-card h2 {
+  font-size: 1.1rem;
+}
+
+/* BOXES */
+.history-box,
+.issue-box {
+  background: #f7f4ff;
+  border: 1px solid rgba(94, 45, 121, 0.14);
+  padding: 16px;
+  border-radius: 12px;
+}
+.history-card h2,
+.issue-box h3 {
+  color: #5e2d79;
+}
+
+/* DATE ROW */
+.date-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+/* DATE FIELD */
+.date-field span {
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.date-field input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  margin-top: 4px;
+}
+
+/* BUTTON */
+.primary-btn {
+  background: #22c55e;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* FULL WIDTH BUTTON */
+.full-width {
+  width: 100%;
+}
+
+/* SELECT */
+.issue-box select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  margin: 10px 0;
+}
+
+/* EMPTY TEXT */
+.empty-message {
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+/* DESKTOP */
+@media (min-width: 768px) {
+
+  .history-page {
+    max-width: 900px;
+  }
+
+  .date-row {
+    flex-direction: row;
+  }
+
+  .date-field {
+    flex: 1;
+  }
+
+  .history-card {
+    padding: 24px;
+  }
+}
